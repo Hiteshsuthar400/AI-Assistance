@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <title>Personal AI Assistant</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div><strong>Personal assistant</strong><span>Study · Work · Security</span></div>
+        </div>
+        <button class="new-chat" id="new-chat" type="button"><span>＋</span> New chat</button>
+        <p class="section-label">RECENT CONVERSATIONS</p>
+        <nav class="conversation-list" id="conversation-list" aria-label="Recent conversations"></nav>
+        <div class="sidebar-note">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="provider-status">Checking AI provider…</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle menu" type="button">☰</button>
+          <div class="topbar-title">Your everyday learning and productivity partner</div>
+          <span class="privacy-label"><span aria-hidden="true">●</span> Local history</span>
+        </header>
+
+        <section class="conversation" id="conversation">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb" aria-hidden="true">✦</div>
+            <p class="eyebrow">YOUR PERSONAL AI ASSISTANT</p>
+            <h1>What would you like to work on?</h1>
+            <p class="welcome-copy">Learn a concept, plan your day, work through accounts, or get help with authorized security research.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-mode="commerce" data-prompt="Explain the accounting treatment of depreciation with a simple example."><span>▤</span><strong>Study accounting</strong><small>Learn with a worked example</small></button>
+              <button class="suggestion" data-mode="study" data-prompt="Help me plan a focused study schedule for this week. Ask what subjects and deadlines I have."><span>◷</span><strong>Plan my study week</strong><small>Build a realistic schedule</small></button>
+              <button class="suggestion" data-mode="bug-bounty" data-prompt="Help me create a responsible vulnerability report template for an authorized bug bounty finding."><span>⌘</span><strong>Write a security report</strong><small>Clear, actionable disclosure</small></button>
+              <button class="suggestion" data-mode="commerce" data-prompt="Explain the difference between revenue, profit, and cash flow for a small business."><span>↗</span><strong>Understand commerce</strong><small>Make business concepts clear</small></button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <section class="composer-wrap">
+          <div class="scope-notice" id="scope-notice" hidden>
+            Security testing must be explicitly authorized and remain within the program's written scope.
+          </div>
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="mode-select">Assistant mode</label>
+            <select id="mode-select" aria-label="Assistant mode">
+              <option value="general">Everyday</option>
+              <option value="study">Study tutor</option>
+              <option value="commerce">Commerce &amp; B.Com</option>
+              <option value="cybersecurity">Defensive security</option>
+              <option value="bug-bounty">Authorized bug bounty</option>
+            </select>
+            <textarea id="message-input" rows="1" placeholder="Ask anything… (Enter to send, Shift+Enter for a new line)" maxlength="20000" required></textarea>
+            <button class="send-button" id="send-button" aria-label="Send message" type="submit">↑</button>
+          </form>
+          <p class="disclaimer">AI can make mistakes. Verify consequential or time-sensitive information with authoritative sources.</p>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
