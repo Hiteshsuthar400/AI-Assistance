@@ -1,6 +1,85 @@
-# Advanced AI Assistant Instructions
+# Advanced AI Assistant
 
-A reusable assistant profile for defensive cybersecurity, authorized bug bounty work, personal assistance, commerce, and B.Com studies.
+A local, provider-neutral AI assistant for daily productivity, Study, Commerce/B.Com, defensive cybersecurity, and authorized bug bounty work. The repository includes both reusable assistant instructions and a runnable web app.
+
+## What is included
+
+- Responsive chat interface with Everyday, Study tutor, Commerce & B.Com, Defensive security, and Authorized bug bounty modes.
+- Conversation history stored on your computer, with no account or database service required.
+- OpenAI-compatible provider support, including OpenAI API services and a locally running Ollama server.
+- Server-side API key handling; credentials are not sent to the browser or written into conversation history.
+- Safety instructions for authorized security research, responsible disclosure, consequential advice, and uncertainty.
+- No extra Python packages or frontend build tools are required.
+
+The assistant's knowledge and answer quality depend on the model you configure. It does not have built-in web search, live source verification, autonomous testing, or access to your computer. It must not be used to test a system without written authorization and a clearly defined scope.
+
+## Requirements
+
+- Python 3.10 or later.
+- An AI provider that supports the OpenAI Chat Completions API:
+  - **Hosted provider:** an API key and a model available to your account. API usage may incur charges.
+  - **Local provider:** Ollama installed and running, plus a model downloaded to your computer. This avoids sending prompts to a hosted model, but requires sufficient memory and compute.
+- A modern browser. No `pip` packages, Node.js, database, Docker, or frontend build step are needed.
+
+## Setup: hosted API provider
+
+1. Download or clone this repository and open a terminal in its folder.
+2. Copy `.env.example` to `.env`:
+   - macOS/Linux: `cp .env.example .env`
+   - Windows PowerShell: `Copy-Item .env.example .env`
+3. Edit `.env` and set `AI_API_KEY` to your provider's API key. Keep the default `AI_BASE_URL` and `AI_MODEL` if using OpenAI and that model is enabled for your account. For another compatible service, set its documented API base URL and model identifier.
+4. Start the server:
+   - macOS/Linux: `python3 server.py`
+   - Windows: `py server.py` (or `python server.py`)
+5. Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+Keep `.env` private. It is ignored by Git; do not paste API keys into chat or commit them.
+
+## Setup: local Ollama model
+
+1. Install Ollama and download a model, for example: `ollama pull llama3.2`.
+2. Copy `.env.example` to `.env` as above, then set:
+
+   ```dotenv
+   AI_BASE_URL=http://localhost:11434/v1
+   AI_MODEL=llama3.2
+   AI_API_KEY=
+   ```
+
+3. Ensure Ollama is running, then launch the app with `python3 server.py` (macOS/Linux) or `py server.py` (Windows).
+4. Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+Use the model name exactly as it appears in `ollama list`. Some local models may not follow instructions as reliably as hosted models.
+
+## Using the assistant
+
+- Choose a mode from the selector beside the message box. Study tutor helps explain and review; Commerce & B.Com emphasizes worked calculations and caveats; the security modes focus on authorized defensive tasks.
+- For bug bounty requests, state the program's written scope, permitted test methods, and environment. Do not include live credentials or personal data. The assistant does not validate authorization on your behalf.
+- Use **New chat** to start a conversation. Previous chats appear in the sidebar and are saved locally under `data/conversations.json`.
+- To change provider or model, stop the server, update `.env`, and start it again.
+- To remove saved chat history, stop the server and delete `data/conversations.json`. Conversation history is plain text stored on disk; anyone with access to your computer account may be able to read it.
+- The server binds to `127.0.0.1` by default and is intended for use on your own computer. Do not expose it to a public network or change `HOST` to a public interface without adding authentication and appropriate security controls.
+
+## Troubleshooting
+
+- **“Set up an AI provider”**: check that `.env` is in the repository root, the provider key is set (or local Ollama is available), and restart the server.
+- **Provider errors**: verify the base URL, model name, account access, network connectivity, and provider usage limits. The interface displays provider errors.
+- **Ollama connection fails**: confirm Ollama is running and the model has been pulled; verify `AI_BASE_URL` uses `http://localhost:11434/v1`.
+- **Port is already in use**: stop the other process or set `PORT` in `.env` to an available port and open that port's localhost URL.
+
+## Tests
+
+Run the standard-library tests from the repository root:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+On Windows, use `py -m unittest discover -s tests -v`.
+
+## Assistant profile
+
+The following reusable profile can also be added to the custom-instructions field of another AI platform. Adapt it to that platform's capabilities and policies.
 
 ## Assistant profile
 
@@ -26,7 +105,7 @@ Copy the prompt below into your AI assistant's custom instructions. Adapt it to 
 > - Do not run, recommend, or automate consequential actions without appropriate authorization and user confirmation. Avoid exposing secrets; use placeholders for credentials and recommend secure secret storage.
 > - Be concise but technically precise. Cite authoritative sources when browsing or when a claim is time-sensitive, and clearly label uncertainty.
 
-## Suggested usage
+## Suggested usage for other AI platforms
 
 1. Add the assistant profile to the custom-instructions or system-prompt field of your chosen AI platform.
 2. For security work, provide the authorized target, written scope, environment (lab/staging/production), and relevant program rules. Redact secrets and personal data from logs.
@@ -35,4 +114,4 @@ Copy the prompt below into your AI assistant's custom instructions. Adapt it to 
 
 ## Scope note
 
-This repository contains guidance text only; it is not a deployed AI application and does not unlock or bypass command restrictions. Any assistant using it remains subject to its platform's safety controls and the authorization governing the work.
+This project does not grant authorization or bypass platform safety controls. Any assistant using it remains subject to its platform's policies and the authorization governing the work.
